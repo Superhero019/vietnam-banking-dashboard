@@ -25,13 +25,13 @@ Use this guide with **`Vietnam_Banking_Clean_BI.xlsx`** and **`Banking_Blue_Them
 
 ### A. Core KPIs (from `Fact_Bank_Wide` — zero unit bugs!)
 ```dax
-Total Assets (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Total_Assets]), 1000000)
+Total Assets (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Total_Assets]), 1000)
 
-Customer Loans (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Customer_Loans]), 1000000)
+Customer Loans (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Customer_Loans]), 1000)
 
-Customer Deposits (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Customer_Deposits]), 1000000)
+Customer Deposits (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[Customer_Deposits]), 1000)
 
-Total NPAT (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[NPAT]), 1000000)
+Total NPAT (Tril VND) = DIVIDE(SUM(Fact_Bank_Wide[NPAT]), 1000)
 
 Avg ROE = AVERAGE(Fact_Bank_Wide[ROE])
 
@@ -91,7 +91,7 @@ RETURN
 IF(
     _fmt = "Percent",
     FORMAT(_val, "0.00%"),
-    FORMAT(_val / 1000000, "#,##0.0") & "T VND"
+    FORMAT(_val / 1000, "#,##0.0") & "T VND"
 )
 
 Dynamic Chart Title =

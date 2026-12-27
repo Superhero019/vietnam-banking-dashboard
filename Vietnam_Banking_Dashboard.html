@@ -314,15 +314,14 @@ const GROUP_COLORS = {
   "Other JSB": "#94A3B8"
 };
 
-function fmtTril(millionVnd) {
-  if (millionVnd == null || isNaN(millionVnd)) return "—";
-  const tril = millionVnd / 1e6;
-  if (Math.abs(tril) >= 1000) return (tril / 1000).toFixed(2) + "M Tỷ";
-  return tril.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " Tỷ";
+function fmtTril(billionVnd) {
+  if (billionVnd == null || isNaN(billionVnd)) return "—";
+  const tril = billionVnd / 1e3; // 1 Trillion VND = 1 Nghìn tỷ VND
+  return tril.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " Nghìn tỷ";
 }
-function fmtTriEN(millionVnd) {
-  if (millionVnd == null || isNaN(millionVnd)) return "—";
-  const tril = millionVnd / 1e6; // Trillion VND
+function fmtTriEN(billionVnd) {
+  if (billionVnd == null || isNaN(billionVnd)) return "—";
+  const tril = billionVnd / 1e3; // Trillion VND
   return tril.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "T VND";
 }
 function fmtMoney(v) { return state.lang === "en" ? fmtTriEN(v) : fmtTril(v); }
@@ -507,7 +506,7 @@ function renderOverview(el, rows, period, h1Banner) {
     type: "bar",
     data: {
       labels: top10.map(r => r.Bank_Code),
-      datasets: [{ label: vi ? "Tổng tài sản (Nghìn tỷ)" : "Total Assets (Trillion VND)", data: top10.map(r => +((r.Total_Assets || 0) / 1e6).toFixed(1)), backgroundColor: top10.map(r => GROUP_COLORS[bankMap[r.Bank_Code].Bank_Group_EN]), borderRadius: 5 }]
+      datasets: [{ label: vi ? "Tổng tài sản (Nghìn tỷ)" : "Total Assets (Trillion VND)", data: top10.map(r => +((r.Total_Assets || 0) / 1e3).toFixed(1)), backgroundColor: top10.map(r => GROUP_COLORS[bankMap[r.Bank_Code].Bank_Group_EN]), borderRadius: 5 }]
     },
     options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: "#E2E8F0" } }, y: { grid: { display: false } } } }
   });
